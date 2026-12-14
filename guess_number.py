@@ -4,6 +4,7 @@ import random
 def play():
     secret = random.randint(1, 100)
     attempts = 0
+    print("Welcome to the Number Guess Game!")
     print("I'm thinking of a number between 1 and 100.")
 
     while True:
