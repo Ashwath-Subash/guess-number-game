@@ -1,14 +1,16 @@
 import random
 
+MAX_ATTEMPTS = 7
+
 
 def play():
     secret = random.randint(1, 100)
     attempts = 0
     print("Welcome to the Number Guess Game!")
-    print("I'm thinking of a number between 1 and 100.")
+    print(f"I'm thinking of a number between 1 and 100. You have {MAX_ATTEMPTS} attempts.")
 
-    while True:
-        guess = input("Your guess: ")
+    while attempts < MAX_ATTEMPTS:
+        guess = input(f"Attempt {attempts + 1}/{MAX_ATTEMPTS} - Your guess: ")
         if not guess.isdigit():
             print("Please enter a whole number.")
             continue
@@ -22,7 +24,9 @@ def play():
             print("Too high!")
         else:
             print(f"Correct! You got it in {attempts} attempts.")
-            break
+            return
+
+    print(f"Out of attempts! The number was {secret}.")
 
 
 if __name__ == "__main__":
